@@ -1,0 +1,10 @@
+{
+  "name": "CART3R AI",
+  "short_name": "CART3R",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#080808",
+  "theme_color": "#080808"
+}
