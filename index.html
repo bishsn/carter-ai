@@ -31,7 +31,7 @@ textarea{flex:1;min-width:0;resize:none;background:#171717;color:#fff;border:1px
 .actions{display:flex;justify-content:space-between;padding:9px 0;color:#aaa;font-size:13px}
 .actions button,.actions label{background:none;color:#aaa;border:0}
 input[type=file]{display:none}
-.note{font-size:12px;color:#888;line-height:1.7;border:1px solid #292929;padding:12px;border-radius:10px;margin-top:16px}
+.note{font-size:12px;color:#888;line-height:1.7;border:1px solid #292929;padding:12px;border-radius:10px;margin-top:16px}.engine-panel{background:#171717;border:1px solid #492020;border-radius:12px;padding:12px;margin:12px 0}.engine-status{font-size:12px;color:#aaa;line-height:1.7;margin-top:8px}.engine-load{width:100%;background:#b92323;color:white;border:0;border-radius:10px;padding:13px;font-weight:700;font-size:14px}.engine-load:disabled{opacity:.55}
 footer{text-align:center;color:#555;font-size:11px;padding:20px}
 </style>
 </head>
@@ -56,7 +56,7 @@ footer{text-align:center;color:#555;font-size:11px;padding:20px}
 <button class="skill" onclick="setPrompt('ساعدني في تطوير لعبة احترافية')">◆ تطوير الألعاب</button>
 </div>
 
-<div class="section-title">CONVERSATION / COMMANDS</div>
+<div class="engine-panel"><button class="engine-load" id="loadEngine" onclick="loadLocalBrain()">تحميل العقل المحلي (Qwen 0.5B)</button><div class="engine-status" id="engineStatus">العقل غير محمّل. اضغط للتحميل الأول — يحتاج إنترنت ومساحة تقارب 1GB، وبعدها تتم الإجابة على الجهاز.</div></div><div class="section-title">CONVERSATION / COMMANDS</div>
 <div id="chat" class="chat">
 <div class="message ai">CART3R AI
 
@@ -80,6 +80,10 @@ footer{text-align:center;color:#555;font-size:11px;padding:20px}
 const chat=document.getElementById('chat');
 const promptBox=document.getElementById('prompt');
 let messages=JSON.parse(localStorage.getItem('carter_messages')||'[]');
+let localEngine=null,engineLoading=false;
+const MODEL_ID='Qwen2.5-0.5B-Instruct-q4f16_1-MLC';
+const engineStatus=document.getElementById('engineStatus');
+const engineButton=document.getElementById('loadEngine');
 
 function save(){localStorage.setItem('carter_messages',JSON.stringify(messages))}
 function render(){
@@ -132,12 +136,38 @@ function runQuick(app){
  addMessage('user','افتح '+app);
  addMessage('ai','جهزت الأمر. اضغط الزر لتنفيذه.',a);
 }
-function sendMessage(){
+async function sendMessage(){
  const text=promptBox.value.trim();if(!text)return;
  addMessage('user',text);promptBox.value='';
  const action=makeAction(text);
- if(action)addMessage('ai','تم فهم أمر الجهاز. راجع الإجراء واضغط للتنفيذ.',action);
- else addMessage('ai','استلمت طلبك. في هذا الإصدار أستطيع فتح YouTube وGoogle وInstagram وTikTok وتنفيذ بحث عبر الويب. محرك الذكاء الاصطناعي المحلي الكامل وربط الاختصارات قيد التطوير.');
+ if(action){addMessage('ai','تم فهم أمر الجهاز. راجع الإجراء واضغط للتنفيذ.',action);return;}
+ if(!localEngine){addMessage('ai','حمّل العقل المحلي من الزر أولاً حتى أقدر أجاوبك.');return;}
+ addMessage('ai','CART3R يفكر محلياً...');
+ const answerIndex=messages.length-1;
+ try{
+  const history=messages.slice(0,-1).filter(m=>m.role==='user'||(m.role==='ai'&&!m.action)).slice(-8).map(m=>({role:m.role==='ai'?'assistant':'user',content:m.text}));
+  const result=await localEngine.chat.completions.create({messages:[{role:'system',content:'أنت CART3R، مساعد شخصي خاص يعمل محلياً على iPhone. أجب بالعربية الواضحة وكن عملياً وصريحاً. لا تدّع تنفيذ أمر على الجهاز إذا لم تنفذه أداة فعلية.'},...history,{role:'user',content:text}],temperature:0.6,max_tokens:500});
+  messages[answerIndex].text=result.choices?.[0]?.message?.content||'لم يصل رد من النموذج.';
+ }catch(err){messages[answerIndex].text='خطأ في التوليد المحلي: '+(err?.message||String(err));}
+ save();render();
+}
+async function loadLocalBrain(){
+ if(localEngine||engineLoading)return;
+ engineLoading=true;engineButton.disabled=true;
+ try{
+  if(!navigator.gpu)throw new Error('WebGPU غير متاح. افتح الموقع في Safari محدّث.');
+  engineStatus.textContent='جارٍ فحص دعم GPU...';
+  const adapter=await navigator.gpu.requestAdapter();
+  if(!adapter)throw new Error('لم يتم العثور على GPU متوافق على هذا الجهاز.');
+  engineStatus.textContent='جارٍ تحميل محرك الذكاء. أول مرة ستنزّل النموذج (نحو 1GB)، لا تغلق الصفحة.';
+  const webllm=await import('https://esm.run/@mlc-ai/web-llm');
+  localEngine=await webllm.CreateMLCEngine(MODEL_ID,{initProgressCallback:p=>{engineStatus.textContent='تحميل العقل المحلي: '+(p.text||Math.round((p.progress||0)*100)+'%');}});
+  engineStatus.textContent='العقل المحلي جاهز. رسائلك تُعالج على الآيفون ولا تُرسل إلى API.';
+  engineButton.textContent='العقل المحلي جاهز ✓';
+ }catch(err){
+  localEngine=null;engineStatus.textContent='تعذر التشغيل: '+(err?.message||String(err))+' — إذا استمر الخطأ ننتقل إلى تطبيق IPA أصلي.';
+  engineButton.disabled=false;
+ }finally{engineLoading=false;}
 }
 function setPrompt(text){promptBox.value=text;promptBox.focus()}
 function clearChat(){if(!confirm('هل تريد مسح المحادثة؟'))return;messages=[];save();render()}
