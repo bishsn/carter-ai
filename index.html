@@ -145,8 +145,10 @@ async function sendMessage(){
  addMessage('ai','CART3R يفكر محلياً...');
  const answerIndex=messages.length-1;
  try{
-  const history=messages.slice(0,-1).filter(m=>m.role==='user'||(m.role==='ai'&&!m.action)).slice(-8).map(m=>({role:m.role==='ai'?'assistant':'user',content:m.text}));
-  const result=await localEngine.chat.completions.create({messages:[{role:'system',content:'أنت CART3R، مساعد شخصي خاص يعمل محلياً على iPhone. أجب بالعربية الواضحة وكن عملياً وصريحاً. لا تدّع تنفيذ أمر على الجهاز إذا لم تنفذه أداة فعلية.'},...history,{role:'user',content:text}],temperature:0.6,max_tokens:500});
+  // The final two entries are the current user message and the temporary assistant placeholder.
+  // Exclude both from history so the current prompt is not sent twice.
+  const history=messages.slice(0,-2).filter(m=>m.role==='user'||(m.role==='ai'&&!m.action)).slice(-6).map(m=>({role:m.role==='ai'?'assistant':'user',content:m.text}));
+  const result=await localEngine.chat.completions.create({messages:[{role:'system',content:'أنت CART3R، مساعد ذكي شخصي يعمل محلياً. افهم طلب المستخدم الحالي وأجب عنه مباشرة ولا تكرر عبارات الترحيب أو الاعتذار العامة. استخدم العربية الواضحة. إذا طلب كود Python فاكتب مثالاً صحيحاً مع شرح مختصر. إذا لم تعرف شيئاً فقل ذلك بوضوح. لا تدّع تنفيذ أوامر على الجهاز.'},...history,{role:'user',content:text}],temperature:0.35,top_p:0.85,max_tokens:450});
   messages[answerIndex].text=result.choices?.[0]?.message?.content||'لم يصل رد من النموذج.';
  }catch(err){messages[answerIndex].text='خطأ في التوليد المحلي: '+(err?.message||String(err));}
  save();render();
