@@ -1,347 +1,150 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#080808">
+<link rel="manifest" href="./manifest.webmanifest">
 <title>CART3R AI</title>
-
 <style>
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  background: #080808;
-  color: #f5f5f5;
-  font-family: Arial, sans-serif;
-}
-
-header {
-  height: 70px;
-  padding: 0 18px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-bottom: 1px solid #351414;
-}
-
-.logo {
-  color: #ff3333;
-  font-size: 23px;
-  font-weight: bold;
-  letter-spacing: 1px;
-}
-
-.status {
-  color: #55d68a;
-  font-size: 11px;
-}
-
-main {
-  max-width: 750px;
-  margin: auto;
-  padding: 20px;
-}
-
-.hero {
-  margin: 25px 0;
-}
-
-.hero h1 {
-  font-size: 30px;
-  color: #ff3939;
-}
-
-.hero p {
-  color: #999;
-}
-
-.section-title {
-  font-size: 15px;
-  color: #aaa;
-  margin: 25px 0 12px;
-}
-
-.skills {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 10px;
-}
-
-.skill {
-  background: #151515;
-  color: white;
-  border: 1px solid #402020;
-  padding: 17px 10px;
-  border-radius: 12px;
-  font-size: 14px;
-  text-align: right;
-}
-
-.skill:active {
-  background: #351010;
-}
-
-.chat {
-  margin-top: 20px;
-  min-height: 260px;
-  max-height: 45vh;
-  overflow-y: auto;
-}
-
-.message {
-  padding: 14px;
-  margin: 12px 0;
-  border-radius: 12px;
-  font-size: 14px;
-  line-height: 1.8;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-
-.ai {
-  background: #171717;
-  border: 1px solid #392020;
-}
-
-.user {
-  background: #351010;
-  margin-right: 30px;
-}
-
-.input-area {
-  position: sticky;
-  bottom: 0;
-  display: flex;
-  gap: 8px;
-  padding: 12px 0;
-  background: #080808;
-}
-
-textarea {
-  flex: 1;
-  min-width: 0;
-  resize: none;
-  background: #171717;
-  color: white;
-  border: 1px solid #492020;
-  border-radius: 12px;
-  padding: 14px;
-  font-size: 15px;
-  outline: none;
-}
-
-.send {
-  background: #d92323;
-  color: white;
-  border: none;
-  border-radius: 12px;
-  padding: 0 17px;
-  font-weight: bold;
-}
-
-.actions {
-  display: flex;
-  justify-content: space-between;
-  padding: 10px 0;
-  color: #aaa;
-  font-size: 13px;
-}
-
-.actions button,
-.actions label {
-  background: none;
-  color: #aaa;
-  border: none;
-  cursor: pointer;
-}
-
-input[type=file] {
-  display: none;
-}
-
-footer {
-  text-align: center;
-  color: #555;
-  font-size: 11px;
-  padding: 25px;
-}
+:root{color-scheme:dark;--bg:#080808;--panel:#151515;--line:#402020;--red:#e52d2d;--muted:#999}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#f5f5f5;font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif}
+header{height:66px;padding:0 18px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #351414;position:sticky;top:0;background:#080808;z-index:2}
+.logo{color:#ff3939;font-size:22px;font-weight:800;letter-spacing:1px}
+.status{color:#55d68a;font-size:11px}
+main{max-width:760px;margin:auto;padding:18px 16px calc(24px + env(safe-area-inset-bottom))}
+.hero{margin:20px 0 26px}.hero h1{font-size:29px;color:#ff3939;margin:0 0 8px}.hero p{color:var(--muted);line-height:1.7;margin:0}
+.section-title{font-size:13px;color:#aaa;margin:23px 0 11px;letter-spacing:.4px}
+.skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.skill,.quick{background:var(--panel);color:white;border:1px solid var(--line);padding:15px 10px;border-radius:12px;font-size:14px;text-align:right}
+.skill:active,.quick:active{background:#351010}
+.quick-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.quick{font-size:12px;text-align:center;padding:12px 4px}
+.chat{margin-top:12px;min-height:170px;max-height:42vh;overflow-y:auto}
+.message{padding:13px;margin:11px 0;border-radius:12px;font-size:14px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere}
+.ai{background:#171717;border:1px solid #392020}.user{background:#351010;margin-right:28px}
+.action-button{margin-top:10px;background:var(--red);color:#fff;border:0;border-radius:10px;padding:11px 15px;font-weight:700;font-size:14px}
+.input-area{position:sticky;bottom:0;display:flex;gap:8px;padding:10px 0;background:#080808}
+textarea{flex:1;min-width:0;resize:none;background:#171717;color:#fff;border:1px solid #492020;border-radius:12px;padding:13px;font-size:15px;outline:none}
+.send{background:#d92323;color:white;border:0;border-radius:12px;padding:0 17px;font-weight:bold}
+.actions{display:flex;justify-content:space-between;padding:9px 0;color:#aaa;font-size:13px}
+.actions button,.actions label{background:none;color:#aaa;border:0}
+input[type=file]{display:none}
+.note{font-size:12px;color:#888;line-height:1.7;border:1px solid #292929;padding:12px;border-radius:10px;margin-top:16px}
+footer{text-align:center;color:#555;font-size:11px;padding:20px}
 </style>
 </head>
-
 <body>
-
-<header>
-  <div class="logo">CART3R AI</div>
-  <div class="status">● SYSTEM READY</div>
-</header>
-
+<header><div class="logo">CART3R AI</div><div class="status">● LOCAL COMMAND MODE</div></header>
 <main>
+<section class="hero"><h1>أهلاً بك.</h1><p>مساعدك الخاص على الآيفون — اكتب أمراً أو اختر تطبيقاً.</p></section>
 
-<div class="hero">
-  <h1>أهلاً بك.</h1>
-  <p>ذكاؤك الاصطناعي الخاص. تحكم بقدراتك وطورها.</p>
+<div class="section-title">DEVICE QUICK ACTIONS</div>
+<div class="quick-grid">
+<button class="quick" onclick="runQuick('youtube')">▶ YouTube</button>
+<button class="quick" onclick="runQuick('google')">⌕ Google</button>
+<button class="quick" onclick="runQuick('instagram')">◎ Instagram</button>
+<button class="quick" onclick="runQuick('safari')">◉ Safari</button>
 </div>
 
 <div class="section-title">DEVELOPER TOOLS</div>
-
 <div class="skills">
-
-<button class="skill"
-onclick="setPrompt('ساعدني في كتابة كود Python')">
-⌘ البرمجة
-</button>
-
-<button class="skill"
-onclick="setPrompt('ساعدني في البحث والتعلم')">
-◈ البحث والتعلم
-</button>
-
-<button class="skill"
-onclick="setPrompt('ساعدني في إنشاء وكيل ذكاء اصطناعي')">
-◉ وكلاء AI
-</button>
-
-<button class="skill"
-onclick="setPrompt('ساعدني في تطوير لعبة احترافية')">
-◆ تطوير الألعاب
-</button>
-
+<button class="skill" onclick="setPrompt('ساعدني في كتابة كود Python')">⌘ البرمجة</button>
+<button class="skill" onclick="setPrompt('ساعدني في البحث والتعلم')">◈ البحث والتعلم</button>
+<button class="skill" onclick="setPrompt('ساعدني في إنشاء وكيل ذكاء اصطناعي')">◉ وكلاء AI</button>
+<button class="skill" onclick="setPrompt('ساعدني في تطوير لعبة احترافية')">◆ تطوير الألعاب</button>
 </div>
 
-<div class="section-title">CONVERSATION</div>
-
+<div class="section-title">CONVERSATION / COMMANDS</div>
 <div id="chat" class="chat">
-<div class="message ai">
-CART3R AI
+<div class="message ai">CART3R AI
 
-تم تشغيل الواجهة بنجاح.
+تم تشغيل الإصدار الأول.
+جرّب: «افتح يوتيوب» أو «افتح كوكل وابحث عن Python».
 
-أنا مساعدك الشخصي قيد التطوير.
-انتظر ربط محرك الذكاء الاصطناعي.
+حالياً أوامر الجهاز تعمل عبر روابط iOS المسموح بها. محرك المحادثة المحلي المتقدم سيأتي في مرحلة لاحقة.</div>
 </div>
-</div>
-
 <div class="actions">
-<label>
-+ إرفاق ملف
-<input type="file" id="file"
-accept="image/*,.pdf,.txt,.py,.js,.html,.json"
-onchange="attachFile(this)">
-</label>
-
+<label>+ إرفاق ملف <input type="file" id="file" accept="image/*,.pdf,.txt,.py,.js,.html,.json" onchange="attachFile(this)"></label>
 <button onclick="clearChat()">مسح المحادثة</button>
 </div>
-
 <div class="input-area">
-<textarea id="prompt"
-rows="2"
-placeholder="اكتب رسالتك هنا..."></textarea>
-
-<button class="send" onclick="sendMessage()">
-إرسال
-</button>
+<textarea id="prompt" rows="2" placeholder="مثال: افتح يوتيوب وابحث عن Python..."></textarea>
+<button class="send" onclick="sendMessage()">تنفيذ</button>
 </div>
-
+<div class="note">حدود iOS: يمكن فتح التطبيقات والمواقع وتنفيذ اختصارات وافق المستخدم على إعدادها. التطبيق لا يستطيع حالياً التحكم بحرية بكل شاشة أو الضغط داخل أي تطبيق آخر دون قيود النظام.</div>
 </main>
-
-<footer>
-CART3R AI — PERSONAL INTELLIGENCE SYSTEM
-<br><br>
-VERSION 1.0.0
-</footer>
-
+<footer>CART3R AI — PRIVATE IPHONE AGENT<br><br>VERSION 1.1.0 · COMMAND ENGINE</footer>
 <script>
+const chat=document.getElementById('chat');
+const promptBox=document.getElementById('prompt');
+let messages=JSON.parse(localStorage.getItem('carter_messages')||'[]');
 
-const chat = document.getElementById("chat");
-const promptBox = document.getElementById("prompt");
-
-let messages = JSON.parse(
-localStorage.getItem("carter_messages") || "[]"
-);
-
-function render() {
-chat.innerHTML = "";
-
-messages.forEach(message => {
-const div = document.createElement("div");
-div.className = "message " + message.role;
-div.textContent = message.text;
-chat.appendChild(div);
-});
-
-chat.scrollTop = chat.scrollHeight;
+function save(){localStorage.setItem('carter_messages',JSON.stringify(messages))}
+function render(){
+ chat.innerHTML='';
+ messages.forEach((m,index)=>{
+  const div=document.createElement('div');div.className='message '+m.role;div.textContent=m.text;
+  if(m.role==='ai'&&m.action){
+   const b=document.createElement('button');b.className='action-button';b.textContent=m.action.label;
+   b.addEventListener('click',()=>executeAction(m.action));div.appendChild(document.createElement('br'));div.appendChild(b);
+  }
+  chat.appendChild(div);
+ });
+ chat.scrollTop=chat.scrollHeight;
 }
-
-function save() {
-localStorage.setItem(
-"carter_messages",
-JSON.stringify(messages)
-);
+function addMessage(role,text,action){
+ messages.push({role,text,action:action||null});save();render();
 }
-
-function addMessage(role, text) {
-messages.push({role, text});
-save();
+function normalize(s){return s.toLowerCase().replace(/[\u064B-\u065F\u0670]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').trim()}
+function makeAction(input){
+ const t=normalize(input);
+ const hasOpen=/(افتح|شغل|روح|انتقل)/.test(t);
+ if(!hasOpen && !/(ابحث|دور|بحث)/.test(t)) return null;
+ let app=null,base='';
+ if(/يوتيوب|youtube/.test(t)){app='youtube';base='https://www.youtube.com';}
+ else if(/انستغرام|انستجرام|instagram/.test(t)){app='instagram';base='https://www.instagram.com';}
+ else if(/تيك توك|tiktok/.test(t)){app='tiktok';base='https://www.tiktok.com';}
+ else if(/كوكل|جوجل|google/.test(t)){app='google';base='https://www.google.com';}
+ else if(/سفاري|safari/.test(t)){app='safari';base='https://www.google.com';}
+ else if(/ابحث|دور|بحث/.test(t)){app='google';base='https://www.google.com';}
+ if(!app)return null;
+ const match=input.match(/(?:ابحث عن|دور على|بحث عن)\s*(.+)$/i);
+ const query=match?match[1].trim():'';
+ let url=base;
+ if(query){
+  const q=encodeURIComponent(query);
+  url=app==='youtube'?'https://www.youtube.com/results?search_query='+q:
+      app==='google'||app==='safari'?'https://www.google.com/search?q='+q:
+      base;
+ }
+ const names={youtube:'YouTube',instagram:'Instagram',tiktok:'TikTok',google:'Google',safari:'Safari'};
+ return {url,label:query?'فتح '+names[app]+' والبحث عن: '+query:'فتح '+names[app]};
+}
+function executeAction(action){
+ if(!action||!/^https:\/\//.test(action.url))return;
+ window.location.href=action.url;
+}
+function runQuick(app){
+ const map={youtube:{url:'https://www.youtube.com',label:'فتح YouTube'},google:{url:'https://www.google.com',label:'فتح Google'},instagram:{url:'https://www.instagram.com',label:'فتح Instagram'},safari:{url:'https://www.google.com',label:'فتح Safari'}};
+ const a=map[app];if(!a)return;
+ addMessage('user','افتح '+app);
+ addMessage('ai','جهزت الأمر. اضغط الزر لتنفيذه.',a);
+}
+function sendMessage(){
+ const text=promptBox.value.trim();if(!text)return;
+ addMessage('user',text);promptBox.value='';
+ const action=makeAction(text);
+ if(action)addMessage('ai','تم فهم أمر الجهاز. راجع الإجراء واضغط للتنفيذ.',action);
+ else addMessage('ai','استلمت طلبك. في هذا الإصدار أستطيع فتح YouTube وGoogle وInstagram وTikTok وتنفيذ بحث عبر الويب. محرك الذكاء الاصطناعي المحلي الكامل وربط الاختصارات قيد التطوير.');
+}
+function setPrompt(text){promptBox.value=text;promptBox.focus()}
+function clearChat(){if(!confirm('هل تريد مسح المحادثة؟'))return;messages=[];save();render()}
+function attachFile(input){const f=input.files[0];if(!f)return;addMessage('user','تم اختيار الملف: '+f.name+' ('+Math.round(f.size/1024)+' KB). تحليل المحتوى سيضاف في مرحلة الملفات.');input.value=''}
+promptBox.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMessage()}});
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
 render();
-}
-
-function sendMessage() {
-const text = promptBox.value.trim();
-
-if (!text) return;
-
-addMessage("user", text);
-
-promptBox.value = "";
-
-addMessage(
-"ai",
-"تم استلام رسالتك.\n\nمحرك الذكاء الاصطناعي غير مربوط حالياً. سيتم تفعيله في المرحلة الثانية."
-);
-}
-
-function setPrompt(text) {
-promptBox.value = text;
-promptBox.focus();
-}
-
-function clearChat() {
-if (!confirm("هل تريد مسح المحادثة؟")) return;
-
-messages = [];
-save();
-render();
-}
-
-function attachFile(input) {
-const file = input.files[0];
-
-if (!file) return;
-
-addMessage(
-"user",
-"تم اختيار الملف: " + file.name +
-"\nالحجم: " + Math.round(file.size / 1024) + " KB" +
-"\nسيتم إضافة تحليل الملفات في المرحلة القادمة."
-);
-
-input.value = "";
-}
-
-promptBox.addEventListener("keydown", function(e) {
-if (e.key === "Enter" && !e.shiftKey) {
-e.preventDefault();
-sendMessage();
-}
-});
-
-render();
-
 </script>
-
 </body>
 </html>
