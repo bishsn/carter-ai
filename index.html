@@ -56,7 +56,7 @@ footer{text-align:center;color:#555;font-size:11px;padding:20px}
 <button class="skill" onclick="setPrompt('ساعدني في تطوير لعبة احترافية')">◆ تطوير الألعاب</button>
 </div>
 
-<div class="engine-panel"><button class="engine-load" id="loadEngine" onclick="loadLocalBrain()">تحميل العقل المحلي (Qwen 0.5B)</button><div class="engine-status" id="engineStatus">العقل غير محمّل. اضغط للتحميل الأول — يحتاج إنترنت ومساحة تقارب 1GB، وبعدها تتم الإجابة على الجهاز.</div></div><div class="section-title">CONVERSATION / COMMANDS</div>
+<div class="engine-panel"><button class="engine-load" id="loadEngine" onclick="loadLocalBrain()">تحميل العقل المحلي (Qwen3 1.7B)</button><div class="engine-status" id="engineStatus">العقل غير محمّل. اضغط للتحميل الأول — يحتاج إنترنت ومساحة تقارب 1GB، وبعدها تتم الإجابة على الجهاز.</div></div><div class="section-title">CONVERSATION / COMMANDS</div>
 <div id="chat" class="chat">
 <div class="message ai">CART3R AI
 
@@ -81,7 +81,7 @@ const chat=document.getElementById('chat');
 const promptBox=document.getElementById('prompt');
 let messages=JSON.parse(localStorage.getItem('carter_messages')||'[]');
 let localEngine=null,engineLoading=false;
-const MODEL_ID='Qwen2.5-0.5B-Instruct-q4f16_1-MLC';
+const MODEL_ID='Qwen3-1.7B-q4f16_1-MLC';
 const engineStatus=document.getElementById('engineStatus');
 const engineButton=document.getElementById('loadEngine');
 
