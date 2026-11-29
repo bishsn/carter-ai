@@ -155,14 +155,15 @@ async function loadLocalBrain(){
  if(localEngine||engineLoading)return;
  engineLoading=true;engineButton.disabled=true;
  try{
+  try{if(navigator.storage&&navigator.storage.persist)await navigator.storage.persist();}catch(_){}
   if(!navigator.gpu)throw new Error('WebGPU غير متاح. افتح الموقع في Safari محدّث.');
   engineStatus.textContent='جارٍ فحص دعم GPU...';
   const adapter=await navigator.gpu.requestAdapter();
   if(!adapter)throw new Error('لم يتم العثور على GPU متوافق على هذا الجهاز.');
-  engineStatus.textContent='جارٍ تحميل محرك الذكاء. أول مرة ستنزّل النموذج (نحو 1GB)، لا تغلق الصفحة.';
+  engineStatus.textContent='جارٍ تشغيل العقل المحلي. سيستخدم النموذج المحفوظ إن كان موجوداً، وإلا سينزّله لأول مرة. لا تغلق الصفحة.';
   const webllm=await import('https://esm.run/@mlc-ai/web-llm');
   localEngine=await webllm.CreateMLCEngine(MODEL_ID,{initProgressCallback:p=>{engineStatus.textContent='تحميل العقل المحلي: '+(p.text||Math.round((p.progress||0)*100)+'%');}});
-  engineStatus.textContent='العقل المحلي جاهز. رسائلك تُعالج على الآيفون ولا تُرسل إلى API.';
+  engineStatus.textContent='العقل المحلي جاهز. عند فتح الموقع مجدداً سيُعاد تشغيله تلقائياً، ويُفترض استخدام النموذج المحفوظ ما دام Safari يحتفظ ببيانات الموقع.';
   engineButton.textContent='العقل المحلي جاهز ✓';
  }catch(err){
   localEngine=null;engineStatus.textContent='تعذر التشغيل: '+(err?.message||String(err))+' — إذا استمر الخطأ ننتقل إلى تطبيق IPA أصلي.';
@@ -175,6 +176,7 @@ function attachFile(input){const f=input.files[0];if(!f)return;addMessage('user'
 promptBox.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMessage()}});
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
 render();
+window.addEventListener('load',()=>{if(engineStatus&&!localEngine){engineStatus.textContent='جارٍ تشغيل العقل المحلي المحفوظ...';loadLocalBrain();}});
 </script>
 </body>
 </html>
